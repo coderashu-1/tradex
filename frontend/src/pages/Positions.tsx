@@ -1,7 +1,6 @@
 import {
   AlertTriangle,
   ArrowUpDown,
-  ChartCandlestick,
   ChevronDown,
   ChevronRight,
   Download,
@@ -59,7 +58,6 @@ import { useAuthStore } from '@/stores/authStore'
 import { onModeChange } from '@/stores/themeStore'
 import type { Position } from '@/types/trading'
 import { showToast } from '@/utils/toast'
-import { EmptyState } from '@/components/ui/empty-state'
 
 const STORAGE_KEY = 'openalgo_positions_prefs'
 
@@ -198,7 +196,7 @@ export default function Positions() {
             exchange: prefs.filters.exchange || [],
           })
       }
-    } catch (_e) {}
+    } catch (e) {}
   }, [])
 
   // Save preferences to localStorage
@@ -453,7 +451,7 @@ export default function Positions() {
       } else {
         showToast.error(response.message || 'Failed to close position', 'positions')
       }
-    } catch (_err) {
+    } catch (err) {
       showToast.error('Failed to close position', 'positions')
     }
   }
@@ -467,7 +465,7 @@ export default function Positions() {
       } else {
         showToast.error(response.message || 'Failed to close all positions', 'positions')
       }
-    } catch (_err) {
+    } catch (err) {
       showToast.error('Failed to close all positions', 'positions')
     }
   }
@@ -870,16 +868,14 @@ export default function Positions() {
           ) : error ? (
             <div className="text-center py-12 text-muted-foreground">{error}</div>
           ) : filteredPositions.length === 0 ? (
-            <EmptyState
-              icon={ChartCandlestick}
-              title="No positions match your filters"
-              description="Try adjusting or clearing your filters to see results."
-              action={hasActiveFilters ?
+            <div className="text-center py-12 text-muted-foreground">
+              <p className="mb-4">No positions match your filters</p>
+              {hasActiveFilters && (
                 <Button variant="ghost" size="sm" onClick={clearFilters}>
                   Clear Filters
-                </Button> : undefined
-              }
-            />
+                </Button>
+              )}
+            </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
@@ -1011,15 +1007,17 @@ export default function Positions() {
                                 {calculatePnlPercent(position).toFixed(2)}%
                               </TableCell>
                               <TableCell className="w-[60px] text-right">
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                                  onClick={() => handleClosePosition(position)}
-                                  aria-label={`Close ${position.symbol} position`}
-                                >
-                                  <X className="h-4 w-4" />
-                                </Button>
+                                {position.quantity !== 0 && (
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                                    onClick={() => handleClosePosition(position)}
+                                    aria-label={`Close ${position.symbol} position`}
+                                  >
+                                    <X className="h-4 w-4" />
+                                  </Button>
+                                )}
                               </TableCell>
                             </TableRow>
                           ))}

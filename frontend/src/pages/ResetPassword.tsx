@@ -379,7 +379,6 @@ export default function ResetPassword() {
                   <Input
                     id="totp"
                     type="text"
-                    inputMode="numeric"
                     value={totpCode}
                     onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     placeholder="000000"

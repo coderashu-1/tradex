@@ -61,14 +61,13 @@ export default function PythonStrategyIndex() {
       ])
       setStrategies(strategiesData)
       setMasterStatus(statusData)
-    } catch (_error) {
+    } catch (error) {
       if (!silent) showToast.error('Failed to load strategies', 'pythonStrategy')
     } finally {
       if (!silent) setLoading(false)
     }
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: mount-only init of the 1s timer and SSE subscription; adding fetchData would tear down and recreate the EventSource on every render
   useEffect(() => {
     fetchData()
     // Update current time every second
@@ -88,7 +87,7 @@ export default function PythonStrategyIndex() {
         if (data.strategy_id && data.status) {
           fetchData(true) // Silent refresh
         }
-      } catch (_e) {
+      } catch (e) {
         // Ignore parse errors (heartbeat messages)
       }
     }
@@ -99,6 +98,7 @@ export default function PythonStrategyIndex() {
       clearInterval(timer)
       eventSource.close()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleStart = async (strategy: PythonStrategy) => {
@@ -133,7 +133,7 @@ export default function PythonStrategyIndex() {
       } else {
         showToast.error(response.message || 'Failed to stop strategy', 'pythonStrategy')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to stop strategy', 'pythonStrategy')
     } finally {
       setActionLoading(null)
@@ -150,7 +150,7 @@ export default function PythonStrategyIndex() {
       } else {
         showToast.error(response.message || 'Failed to clear error', 'pythonStrategy')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to clear error', 'pythonStrategy')
     } finally {
       setActionLoading(null)
@@ -168,7 +168,7 @@ export default function PythonStrategyIndex() {
       } else {
         showToast.error(response.message || 'Failed to delete strategy', 'pythonStrategy')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to delete strategy', 'pythonStrategy')
     } finally {
       setActionLoading(null)
@@ -189,7 +189,7 @@ export default function PythonStrategyIndex() {
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
       showToast.success('Strategy exported', 'pythonStrategy')
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to export strategy', 'pythonStrategy')
     }
   }
@@ -205,7 +205,7 @@ export default function PythonStrategyIndex() {
       } else {
         showToast.error(response.message || 'Failed to check contracts', 'pythonStrategy')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to check contracts', 'pythonStrategy')
     } finally {
       setActionLoading(null)

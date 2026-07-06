@@ -194,12 +194,7 @@ function WorkflowCard({ workflow }: { workflow: WorkflowListItem }) {
             </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                  aria-label="Workflow actions"
-                >
+                <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Workflow actions">
                   <MoreVertical className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>

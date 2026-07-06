@@ -92,7 +92,6 @@ export default function Setup() {
     setError(null)
 
     try {
-      // First, fetch CSRF token
       const csrfResponse = await fetch('/auth/csrf-token', {
         credentials: 'include',
       })
@@ -111,13 +110,10 @@ export default function Setup() {
         credentials: 'include',
       })
 
-      // Consume response body
       await response.text()
 
-      // If setup was successful (response ok or redirected), go to login
       if (response.ok || response.redirected) {
         showToast.success('Account created successfully')
-        // Clear any existing session by calling logout
         try {
           await fetch('/auth/logout', {
             method: 'POST',
@@ -130,7 +126,7 @@ export default function Setup() {
       } else {
         setError('Setup failed. Please try again.')
       }
-    } catch (_err) {
+    } catch (err) {
       setError('Setup failed. Please check your connection and try again.')
     } finally {
       setIsLoading(false)
@@ -160,7 +156,7 @@ export default function Setup() {
                 Initial <span className="text-primary">Setup</span>
               </h1>
               <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
-                Welcome to OpenAlgo! Create your administrator account to get started with
+                Welcome to TradexConnects! Create your administrator account to get started with
                 algorithmic trading. This account will have full access to manage the platform.
               </p>
             </div>
@@ -169,9 +165,8 @@ export default function Setup() {
               <Info className="h-5 w-5" />
               <AlertDescription>
                 <strong className="block mb-1">First Time Setup</strong>
-                This form will create the initial administrator account. After signing in, open your
-                Profile and scan the TOTP QR code there to enable two-factor authentication and
-                TOTP-based password resets.
+                This form will create the initial administrator account. You'll receive a TOTP QR
+                code for password resets after setup.
               </AlertDescription>
             </Alert>
           </div>
@@ -226,7 +221,6 @@ export default function Setup() {
                       disabled={isLoading}
                       autoComplete="new-password"
                     />
-                    {/* Password Strength Meter */}
                     <Progress value={passwordStrength} className="h-2" />
                     {strengthInfo.label && (
                       <p className={cn('text-xs font-medium', strengthInfo.color)}>

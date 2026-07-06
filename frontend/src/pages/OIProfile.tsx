@@ -101,7 +101,6 @@ export default function OIProfile() {
   }, [defaultFnoExchange, fnoExchanges])
 
   // Fetch supported intervals on mount
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intervals are fetched once on mount; selectedInterval is only read to validate the initial default, not to re-trigger the fetch
   useEffect(() => {
     const fetchIntervals = async () => {
       try {
@@ -117,6 +116,7 @@ export default function OIProfile() {
       }
     }
     fetchIntervals()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Fetch underlyings when exchange changes
@@ -147,7 +147,7 @@ export default function OIProfile() {
     return () => {
       cancelled = true
     }
-  }, [selectedExchange, defaultUnderlyings[selectedExchange]])
+  }, [selectedExchange])
 
   // Fetch expiries when underlying changes
   useEffect(() => {
@@ -178,7 +178,8 @@ export default function OIProfile() {
     return () => {
       cancelled = true
     }
-  }, [selectedUnderlying, selectedExchange])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedUnderlying])
 
   // Fetch profile data
   const fetchProfileData = useCallback(async () => {
@@ -213,7 +214,8 @@ export default function OIProfile() {
     if (selectedExpiry) {
       fetchProfileData()
     }
-  }, [selectedExpiry, fetchProfileData])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedExpiry, selectedInterval])
 
   // Theme colors
   const themeColors = useMemo(

@@ -79,14 +79,13 @@ export default function ConfigureChartinkSymbols() {
       const data = await chartinkApi.getStrategy(Number(strategyId))
       setStrategy(data.strategy)
       setMappings(data.mappings || [])
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to load strategy', 'chartink')
     } finally {
       setLoading(false)
     }
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: one-time fetch of the strategy on mount; fetchStrategy is recreated each render and adding it would re-run the fetch on every render
   useEffect(() => {
     fetchStrategy()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,7 +106,7 @@ export default function ConfigureChartinkSymbols() {
           exchangeFilter as 'NSE' | 'BSE' | undefined
         )
         setSearchResults(results)
-      } catch (_error) {
+      } catch (error) {
       } finally {
         setSearchLoading(false)
       }
@@ -177,7 +176,7 @@ export default function ConfigureChartinkSymbols() {
       } else {
         showToast.error(response.message || 'Failed to add symbol', 'chartink')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to add symbol', 'chartink')
     } finally {
       setSubmitting(false)
@@ -207,7 +206,7 @@ export default function ConfigureChartinkSymbols() {
       } else {
         showToast.error(response.message || 'Failed to add symbols', 'chartink')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to add symbols', 'chartink')
     } finally {
       setSubmitting(false)
@@ -225,7 +224,7 @@ export default function ConfigureChartinkSymbols() {
       } else {
         showToast.error(response.message || 'Failed to remove symbol', 'chartink')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to remove symbol', 'chartink')
     } finally {
       setDeleteDialogOpen(false)

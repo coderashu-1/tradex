@@ -123,7 +123,7 @@ export default function VolSurface() {
     return () => {
       cancelled = true
     }
-  }, [selectedExchange, defaultUnderlyings[selectedExchange]])
+  }, [selectedExchange])
 
   // Fetch expiries when underlying changes
   useEffect(() => {
@@ -151,7 +151,8 @@ export default function VolSurface() {
     return () => {
       cancelled = true
     }
-  }, [selectedUnderlying, selectedExchange])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedUnderlying])
 
   // Toggle an expiry selection
   const toggleExpiry = useCallback((expiry: string) => {
@@ -266,7 +267,7 @@ export default function VolSurface() {
     }
 
     return { data, layout }
-  }, [surfaceData, themeColors])
+  }, [surfaceData, themeColors, isDark])
 
   const plotConfig: Partial<PlotlyTypes.Config> = useMemo(
     () => ({

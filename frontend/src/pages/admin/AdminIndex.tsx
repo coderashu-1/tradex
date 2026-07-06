@@ -26,7 +26,7 @@ export default function AdminIndex() {
       try {
         const data = await adminApi.getStats()
         setStats(data)
-      } catch (_error) {
+      } catch (error) {
       } finally {
         setIsLoading(false)
       }

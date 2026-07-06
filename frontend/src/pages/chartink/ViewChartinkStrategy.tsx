@@ -60,7 +60,7 @@ export default function ViewChartinkStrategy() {
       const data = await chartinkApi.getStrategy(Number(strategyId))
       setStrategy(data.strategy)
       setMappings(data.mappings || [])
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to load strategy', 'chartink')
       navigate('/chartink')
     } finally {
@@ -75,7 +75,7 @@ export default function ViewChartinkStrategy() {
         const response = await fetch('/api/config/host', { credentials: 'include' })
         const data = await response.json()
         setHostConfig(data)
-      } catch (_error) {
+      } catch (error) {
         // Fallback to window.location.origin if config fetch fails
         setHostConfig({
           host_server: window.location.origin,
@@ -87,7 +87,6 @@ export default function ViewChartinkStrategy() {
     fetchHostConfig()
   }, [])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: one-time fetch of the strategy on mount; fetchStrategy is recreated each render and adding it would re-run the fetch on every render
   useEffect(() => {
     fetchStrategy()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -118,7 +117,7 @@ export default function ViewChartinkStrategy() {
       } else {
         showToast.error(response.message || 'Failed to toggle strategy', 'chartink')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to toggle strategy', 'chartink')
     } finally {
       setToggling(false)
@@ -136,7 +135,7 @@ export default function ViewChartinkStrategy() {
       } else {
         showToast.error(response.message || 'Failed to delete strategy', 'chartink')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to delete strategy', 'chartink')
     } finally {
       setDeleting(false)
@@ -154,7 +153,7 @@ export default function ViewChartinkStrategy() {
       } else {
         showToast.error(response.message || 'Failed to delete mapping', 'chartink')
       }
-    } catch (_error) {
+    } catch (error) {
       showToast.error('Failed to delete mapping', 'chartink')
     }
   }

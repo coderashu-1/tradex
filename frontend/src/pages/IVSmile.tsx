@@ -96,7 +96,7 @@ export default function IVSmile() {
     return () => {
       cancelled = true
     }
-  }, [selectedExchange, defaultUnderlyings])
+  }, [selectedExchange])
 
   // Fetch expiries when underlying changes
   useEffect(() => {
@@ -127,7 +127,8 @@ export default function IVSmile() {
     return () => {
       cancelled = true
     }
-  }, [selectedUnderlying, selectedExchange])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedUnderlying])
 
   // Fetch IV Smile data
   const fetchIVSmileData = useCallback(async () => {
@@ -155,11 +156,11 @@ export default function IVSmile() {
     }
   }, [selectedUnderlying, selectedExpiry, selectedExchange])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: must fire only on selectedExpiry change; including fetchIVSmileData would re-run with mixed exchange/underlying params during an exchange switch and fire a stale IV Smile request
   useEffect(() => {
     if (selectedExpiry) {
       fetchIVSmileData()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedExpiry])
 
   // Auto-refresh
